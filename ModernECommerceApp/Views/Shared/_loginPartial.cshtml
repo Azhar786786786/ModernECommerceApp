@@ -1,0 +1,60 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" arai-expanded="false">
+                <i class="fas fa-user-circle"></i> @User.Identity?.Name
+            </a>
+            <ul class=dropdown-menu" aria-lablledby="navbarDropdown">
+                <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a></li>
+                <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index">My Order</a></li>
+                <li><hr class="dropdown-divider"></li>
+                @if (User.IsInRole("Admin"))
+                {
+                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard">Admin Dashboard</a></li>
+                }
+                @if (User.IsInRole("Vendor"))
+                {
+                    <li><a class="dropdown-item" asp-controller="Vendor" asp-action="Dashboard">Vendor Dashboard</a></li>
+                }
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                        <button type="sumbit" class="dropdown-item">Logout</button>
+                    </form>
+                </li>
+
+            </ul>
+        </li>
+
+        <!-- Cart Icon -->
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Cart" asp-action="Index">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge bg-primary cart-count">
+                    @{
+                        var cartItemCount = await Component.InvokeAsync("CartItemCount");
+                    }
+                    @cartItemCount
+                </span>
+            </a>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </li>
+        @* OTP Login Option (commented for future implementation *@
+        @* <li class="nav-item">
+			<a class="nav-link" asp-controller="Account" asp-action="OTPLogin">OTP Login</a>
+		</li> *@
+    }
+</ul>
