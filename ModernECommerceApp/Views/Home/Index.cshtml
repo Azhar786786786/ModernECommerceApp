@@ -1,4 +1,6 @@
-﻿@{
+﻿@model IEnumerable<ModernECommerceApp.Models.Product>
+@using ModernECommerceApp.Utilities
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -6,3 +8,56 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<!--Hero Section -Amazon Style-->
+<section class="hero-section mb-4">
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            <!--Hero Caraousel -->
+            <div class="col-lg-9">
+                <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="#" class="d-block w-100 hero-slide" alt="Electronic Sale">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Electronic Mega Sale</h3>
+                                <p>Up to 50% off on smartphones & laptop</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="#" class="d-block w-100 hero-slide" alt="fashion Sale">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Fashion Festival</h3>
+                                <p>Latest trends in clothing & accessories</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="#" class="d-block w-100 hero-slide" alt="fashion Sale">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Fashion Festival</h3>
+                                <p>Latest trends in clothing & accessories</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="#" class="d-block w-100 hero-slide" alt="Home Decor">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3>Home Makeover</h3>
+                                <p>Refresh your space with our collection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+            <!-- Quick Links Sidebar -->
+
